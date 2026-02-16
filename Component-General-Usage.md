@@ -22,7 +22,7 @@ There are 5 modes to use.
 4. Ping Pong is for Looped forward + backward transform
 5. Parametric mode is for transform based on another one.
 <p align="left">
-<img src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/general/Modes.gif">
+<img width="29%" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/general/Modes.gif">
 <img src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/general/Param.gif">
 </p>
 
