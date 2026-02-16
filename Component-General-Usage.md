@@ -20,4 +20,5 @@ There are 5 modes to use.
 5. Parametric mode is for transform based on another one.
 <p align="left">
 <img src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/general/Modes.gif">
+<img src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/general/Param.gif">
 </p>
