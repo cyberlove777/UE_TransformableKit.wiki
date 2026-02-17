@@ -1,8 +1,14 @@
 # Table Of Content
+[General Info About Component](#general-info-about-component) <br>
 [Adding Component To Actor](#adding-component-to-actor) <br>
 [Choosing necessary transform mode](#choosing-necessary-transform-mode) <br>
 [Setting Motion Duration](#setting-motion-duration) <br>
 [Setting up spline points and corresponding actor rotation](#setting-up-spline-points-and-corresponding-actor-rotation) <br>
+
+
+### General Info About Component
+
+
 ### Adding Component To Actor
 
 To use Transformable Component, first of all add it to the Actor you are editing.
@@ -42,5 +48,5 @@ To change Motion Duration select Transformable Component, go to Details Panel to
 ### Setting up spline points and corresponding actor rotation
 To edit transform trajectory, go to Spline Points section and edit spline points. For every point you can setup Actor Local Rotation. It is rotation, that will be applied at actor when it reaches corresponding Spline Point. The rotation between spline points is linear interpolated.  
 <p align="left">
-<img height="300px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/Spline.gif">
+<img height="500px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/Spline.gif">
 </p>
