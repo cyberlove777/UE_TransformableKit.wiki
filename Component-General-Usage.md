@@ -28,7 +28,7 @@ There are 5 modes to use.
 
 To select mode, open Blueprint that contains Transformable Component, and go to Details Panel. Go to section "Behaviour" -> Property "Behaviour Type" and select necessary transform mode.
 <p align="left">
-<img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/general/ModesSelectionCompressed.gif">
+<img height="300px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/ModesSelectionCompressed.gif">
 </p>
 
 ### Setting Motion Duration
@@ -39,6 +39,8 @@ Loop Reset takes Motion Duration time to perform full straight transform. Loop t
 Ping Pong takes Motion Duration time to perform full straight transform, and one more Motion Duration time to perform backwards transform. Loop time is double Motion Duration time.<br><br>
 To change Motion Duration select Transformable Component, go to Details Panel to Timings Section and set value.
 
-
-
 ### Setting up spline points and corresponding actor rotation
+To edit transform trajectory, go to Spline Points section and edit spline points. For every point you can setup Actor Local Rotation. It is rotation, that will be applied at actor when it reaches corresponding Spline Point. The rotation between spline points is linear interpolated.  
+<p align="left">
+<img height="300px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/Spline.gif">
+</p>
