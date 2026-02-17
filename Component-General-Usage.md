@@ -26,6 +26,11 @@ There are 5 modes to use.
 <img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/general/Param.gif">
 </p>
 
+To select mode, open Blueprint that contains Transformable Component, and go to Details Panel. Go to section "Behaviour" -> Property "Behaviour Type" and select necessary transform mode.
+<p align="left">
+<img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/general/ModesSelectionCompressed.gif">
+</p>
+
 ### Setting Motion Duration
 Motion Duration is time, which takes to perform full straight (or backwards) transform, i.e. to perform transform from first spline point to last one (or from last one to first).<br><br>
 One Shot mode takes Motion Duration time to perform full straight transform. <br>
@@ -33,9 +38,7 @@ One Shot Reverse takes Motion Duration time to perform full straight transform, 
 Loop Reset takes Motion Duration time to perform full straight transform. Loop time is Motion Duration time.<br>
 Ping Pong takes Motion Duration time to perform full straight transform, and one more Motion Duration time to perform backwards transform. Loop time is double Motion Duration time.<br><br>
 To change Motion Duration select Transformable Component, go to Details Panel to Timings Section and set value.
-<p align="left">
-<img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/general/SetMotionDuration.gif">
-</p>
+
 
 
 ### Setting up spline points and corresponding actor rotation
