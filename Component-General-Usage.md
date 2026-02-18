@@ -7,7 +7,15 @@
 
 
 ### General Info About Component
-
+1. Actor, component attached to, moves along spline trajectory, from first spline point to last (ordered by input keys).<br>
+2. Actor rotation can be set at every spline point. Rotations are interpolated between points.<br>
+3. Transform motion is linear (by default). To set transform non-linear, use float curves.<br>
+4. Motion doesn't auto start (by default). Auto start can be set by settings.<br>
+5. During transform, component itself doesn't transform against World (but transforms against owning Actor). <br>
+6. Ignored components of owning Actor (that won't transform in World) can be set. <br>
+5. Auto pauses after key points (half/full loop end and others) can be set. Dynamic pauses can be set using blueprints. <br>
+6. There is powerfull delegates system to bind your actions to key events (half/full loop end, pause end and others). <br>
+7. There is Action Point System. You can set Action Point at any place along spline and bind action, when point is reached by Actor. <br>
 
 ### Adding Component To Actor
 
@@ -44,6 +52,8 @@ One Shot Reverse takes Motion Duration time to perform full straight transform, 
 Loop Reset takes Motion Duration time to perform full straight transform. Loop time is Motion Duration time.<br>
 Ping Pong takes Motion Duration time to perform full straight transform, and one more Motion Duration time to perform backwards transform. Loop time is double Motion Duration time.<br><br>
 To change Motion Duration select Transformable Component, go to Details Panel to Timings Section and set value.
+> [!WARNING]
+> Do not change Duration property of Spline directly, especially at runtime. Set Motion Duration Property in editor or using blueprints.
 
 ### Setting up spline points and corresponding actor rotation
 To edit transform trajectory, go to Spline Points section and edit spline points. For every point you can setup Actor Local Rotation. It is rotation, that will be applied at actor when it reaches corresponding Spline Point. The rotation between spline points is linear interpolated.  
