@@ -7,6 +7,9 @@
 [Setting up non linear (by speed) transform](#setting-up-non-linear-transform) <br>
 [Ignored components](#ignored-components) <br>
 [Auto pauses](#auto-pauses) <br>
+[Action Points](#action-points) <br>
+[Delegates](#delegates) <br>
+
 
 ### General Info About Component
 1. Actor, component attached to, moves along spline trajectory, from first spline point to last (ordered by input keys).<br>
@@ -82,3 +85,30 @@ If Actor has components, that won't have to be transformed, use Ignored Componen
 <p align="left">
 <img height="400px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/Ignored.png">
 </p>
+
+### Auto pauses
+Auto pauses can be set for some modes.
+Auto pause settings can be found in such way: select Transformable Component -> Go to "Timings" Section. <br>
+One Shot and Parametric modes don't support auto pauses.<br>
+One Shot Reverse mode supports pause before reverse transform. You can edit property "Pause Before Reverse Duration" and set time of pause in seconds.<br>
+Loop Reset mode supports pause before next loop. You can edit property "Pause Before Next Loop Duration" and set time of pause in seconds.<br>
+Ping Pong mode supports both of those pauses. <br>
+Pauses will be triggered when Actor reaches the condition. As pause time exhausted, the transform continues.
+
+### Action Points
+Action Points are array of points along spline, which broadcasts delegate as Actor reaches one from one or another side. You can add Action Point: select Transformable Component and go to "Behaviour" seсtion -> Action Points. Add new one and change property "Action Relative Time" from 0.0 (Spline start) to 1.0 (Spline end). Action point will be visualized red at spline. For each Action point you can set is it one shot or not. If point is oneshot, it will work only once.
+<p align="left">
+<img height="600px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/ActionPointVis2.png">
+</p>
+
+### Sweep and physics settings
+
+
+### Delegates
+There are a couple delegates for different modes:
+1. OnStopTransform invoked when transform finishes (One Shot and One Shot Reverse modes). <br>
+2. OnEndStraight invoked when straight part of transform is finished (One Shot Reverse and Ping Pong modes). <br>
+3. OnEndLoop invoked when transform loop is finished (Loop Reset and Ping Pong modes). <br>
+4. OnEndPause invoked when pause time is exausted (works also when pause time was set by BP function in runtime) - all modes. <br>
+5. OnActionPointReached invoked when Actor reaches active Action Point from one or another side. Point must be active (for oneshot Action Points it will be called once). <br>
+6. OnHit invoked when root element of actor hits something during transform, and transform stops. Sweep setting must be true and "Stop On Hit Something" property must be true. 
