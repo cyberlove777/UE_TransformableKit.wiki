@@ -9,10 +9,10 @@ This page contains basic information about Transformable Kit UE Plugin (Transfor
 [Ignored components](#ignored-components) <br>
 [Auto pauses](#auto-pauses) <br>
 [Action Points](#action-points) <br>
-[Sweep and physics settings](#sweep-and-physics-settings)
+[Sweep and physics settings](#sweep-and-physics-settings) <br>
 [Delegates](#delegates)<br>
-[Misc Settings](#other-settings)
-[Blueprint Functions](#blueprint-fucntions)
+[Misc Settings](#other-settings) <br>
+[Blueprint Functions](#blueprint-fucntions) <br>
 
 ### General Info About Component
 1. Actor, [component attached to](#adding-component-to-actor), [moves along spline trajectory](#setting-up-spline-points-and-corresponding-actor-rotation), from first spline point to last (ordered by input keys).<br>
