@@ -102,13 +102,18 @@ Action Points are array of points along spline, which broadcasts delegate as Act
 </p>
 
 ### Sweep and physics settings
-
+You can set Sweep Property to true, for blocking collisions. Go to "Behaviour" Section -> Sweep Property -> enable checkbox. In this case, root component will interact with world. Be sure your root component is set up for blocking collisions.
+There is also a special delegate OnHit - which broadcasts when hit occurs, and Transform stops. To enable, go to "Behaviour" Section -> "Stop On Hit Something" -> enable checkbox.
+You can also set physics teleport settings - for example to save inertia and speed of Actor, moving along Spline. To edit this, go to go to "Behaviour" Section -> "Teleport Type" and select option you need.
+<p align="left">
+<img height="150px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/Sweep.png">
+</p>
 
 ### Delegates
 There are a couple delegates for different modes:
 1. OnStopTransform invoked when transform finishes (One Shot and One Shot Reverse modes). <br>
 2. OnEndStraight invoked when straight part of transform is finished (One Shot Reverse and Ping Pong modes). <br>
 3. OnEndLoop invoked when transform loop is finished (Loop Reset and Ping Pong modes). <br>
-4. OnEndPause invoked when pause time is exausted (works also when pause time was set by BP function in runtime) - all modes. <br>
-5. OnActionPointReached invoked when Actor reaches active Action Point from one or another side. Point must be active (for oneshot Action Points it will be called once). <br>
+4. OnEndPause invoked when pause time is exausted (works also when pause time was set by BP function in runtime) - all modes except Parametric. <br>
+5. OnActionPointReached invoked when Actor reaches active Action Point from one or another side. Point must be active (for oneshot Action Points it will be called once) - all modes except Parametric. <br>
 6. OnHit invoked when root element of actor hits something during transform, and transform stops. Sweep setting must be true and "Stop On Hit Something" property must be true. 
