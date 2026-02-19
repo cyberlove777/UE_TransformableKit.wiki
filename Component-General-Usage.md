@@ -12,19 +12,19 @@ This page contains basic information about Transformable Kit UE Plugin (Transfor
 [Sweep and physics settings](#sweep-and-physics-settings) <br>
 [Delegates](#delegates)<br>
 [Misc Settings](#other-settings) <br>
-[Blueprint Functions](#blueprint-fucntions) <br>
+[Blueprint Functions](#blueprint-functions) <br>
 
 ### General Info About Component
 1. Actor, [component attached to](#adding-component-to-actor), [moves along spline trajectory](#setting-up-spline-points-and-corresponding-actor-rotation), from first spline point to last (ordered by input keys).<br>
 2. There are 5 different [behaviours](#choosing-necessary-transform-mode) (modes) of transform.
-2. Actor [rotation](#setting-up-spline-points-and-corresponding-actor-rotation) can be set at every spline point. Rotations are interpolated between points.<br>
+2. [Actor rotation](#setting-up-spline-points-and-corresponding-actor-rotation) can be set at every spline point. Rotations are interpolated between points.<br>
 3. Transform motion is linear (by default). To set transform non-linear, [use float curves](#setting-up-non-linear-transform).<br>
-4. Motion doesn't auto start (by default). Auto start can be set by settings.<br>
+4. Motion doesn't auto start (by default). Auto start [can be set by settings](#other-settings).<br>
 5. During transform, component itself doesn't transform against World (but transforms against owning Actor). <br>
-6. Ignored components of owning Actor (that won't transform in World) can be set. <br>
-5. Auto pauses after key points (half/full loop end and others) can be set. Dynamic pauses can be set using blueprints. <br>
-6. There is powerfull delegates system to bind your actions to key events (half/full loop end, pause end and others). <br>
-7. There is Action Point System. You can set Action Point at any place along spline and bind action, when point is reached by Actor. <br>
+6. Ignored components of owning Actor (that won't transform in World) [can be set](#ignored-components). <br>
+5. Auto pauses after key points (half/full loop end and others) [can be set](#auto-pauses). Dynamic pauses can be set using blueprints. <br>
+6. There is [powerfull delegates system](#delegates) to bind your actions to key events (half/full loop end, pause end and others). <br>
+7. There is Action Point System. [You can set Action Point](#action-points) at any place along spline and bind action, when point is reached by Actor. <br>
 
 ### Adding Component To Actor
 
