@@ -68,5 +68,5 @@ It is also possible to create seamless closed loop trajectory for Loop Reset Mod
 ### Setting up non linear transform
 To create non linear transform, create a float curve asset and setup it. Float curve represents X as Relative Motion Duration Time, any Y as Relative Transform Progress. Relative Motion Duration Time and Relative Transform Progress values are limited: [0; 1], thus first point of curve should be (0;0) and last point should be (1;1).
 <p align="left">
-<img height="400px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/FloatCurve.png">
+<img height="400px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/FloatCurve2.png">
 </p>
