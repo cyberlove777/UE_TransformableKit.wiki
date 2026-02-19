@@ -5,6 +5,8 @@
 [Setting Motion Duration](#setting-motion-duration) <br>
 [Setting up spline points and corresponding actor rotation](#setting-up-spline-points-and-corresponding-actor-rotation) <br>
 [Setting up non linear (by speed) transform](#setting-up-non-linear-transform) <br>
+[Ignored components](#ignored-components) <br>
+[Auto pauses](#auto-pauses) <br>
 
 ### General Info About Component
 1. Actor, component attached to, moves along spline trajectory, from first spline point to last (ordered by input keys).<br>
@@ -66,7 +68,17 @@ It is also possible to create seamless closed loop trajectory for Loop Reset Mod
 </p>
 
 ### Setting up non linear transform
-To create non linear transform, create a float curve asset and setup it. Float curve represents X as Relative Motion Duration Time, any Y as Relative Transform Progress. Relative Motion Duration Time and Relative Transform Progress values are limited: [0; 1], thus first point of curve should be (0;0) and last point should be (1;1).
+To create non linear transform, create a float curve asset and setup it. Float curve represents X as Relative Motion Duration Time, any Y as Transform Progress. Relative Motion Duration Time and Transform Progress values are limited: [0; 1] (0 for Relative Motion Duration Time represents 0.0 seconds and 1.0 is Motion Duration in seconds; Transform Progress is relative by itself: when Actor is at first spline point, progress is 0.0, and when Actor is at last point, Progress is 1.0.). Thus, the first point of float curve should be (0;0) and last point should be (1;1).
 <p align="left">
 <img height="400px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/FloatCurve2.png">
+</p>
+To set a curve, select Transformable Component, go to "Behaviour" -> "Parametric Curve" and select your asset. Example result:
+<p align="left">
+<img height="400px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/CurveBasedLoop.gif">
+</p>
+
+### Ignored components
+If Actor has components, that won't have to be transformed, use Ignored Components Property. Select Transformable Component, go to "Behaviour" and add new element to "Ignored Components Refs" array. Enter the name of component, as it is written in Components Panel.
+<p align="left">
+<img height="400px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/Ignored.png">
 </p>
