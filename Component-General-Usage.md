@@ -102,8 +102,8 @@ Action Points are array of points along spline, which broadcasts delegate as Act
 </p>
 
 ### Sweep and physics settings
-You can set Sweep Property to true, for blocking collisions. Go to "Behaviour" Section -> Sweep Property -> enable checkbox. In this case, root component will interact with world. Be sure your root component is set up for blocking collisions.<br>
-There is also a special delegate OnHit - which broadcasts when hit occurs, and Transform stops. To enable, go to "Behaviour" Section -> "Stop On Hit Something" -> enable checkbox. <br>
+You can set Sweep Property to true, for blocking collisions. Go to "Behaviour" Section -> Sweep Property -> enable checkbox. In this case, root component will interact with world. Be sure your root component is set up for blocking collisions.<br><br>
+There is also a special delegate OnHit - which broadcasts when hit occurs, and Transform stops. To enable, go to "Behaviour" Section -> "Stop On Hit Something" -> enable checkbox. <br><br>
 You can set physics teleport settings - for example to save inertia and speed of Actor, moving along Spline. To edit this, go to go to "Behaviour" Section -> "Teleport Type" and select option you need.
 <p align="left">
 <img height="150px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/Sweep.png">
