@@ -4,7 +4,7 @@
 [Choosing necessary transform mode](#choosing-necessary-transform-mode) <br>
 [Setting Motion Duration](#setting-motion-duration) <br>
 [Setting up spline points and corresponding actor rotation](#setting-up-spline-points-and-corresponding-actor-rotation) <br>
-
+[Setting up non linear (by speed) transform](#setting-up-non-linear-transform) <br>
 
 ### General Info About Component
 1. Actor, component attached to, moves along spline trajectory, from first spline point to last (ordered by input keys).<br>
@@ -60,3 +60,9 @@ To edit transform trajectory, go to Spline Points section and edit spline points
 <p align="left">
 <img height="500px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/Spline.gif">
 </p>
+It is also possible to create seamless closed loop trajectory for Loop Reset Mode. In this case, last point should have the same location as the first. But Actor Rotation Values can be not exactly the same, but can have values = Angle_of_Point0 ±360 * k, k ∈ Z , and the loop will be seamless.
+<p align="left">
+<img height="500px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/SeamlessLoop.gif">
+</p>
+
+### Setting up non linear transform
