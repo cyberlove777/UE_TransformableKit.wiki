@@ -1,3 +1,4 @@
+This page contains basic information about Transformable Kit UE Plugin (Transformable Component) principles, properties, blueprints and usage.
 # Table Of Content
 [General Info About Component](#general-info-about-component) <br>
 [Adding Component To Actor](#adding-component-to-actor) <br>
@@ -8,13 +9,16 @@
 [Ignored components](#ignored-components) <br>
 [Auto pauses](#auto-pauses) <br>
 [Action Points](#action-points) <br>
-[Delegates](#delegates) <br>
-
+[Sweep and physics settings](#sweep-and-physics-settings)
+[Delegates](#delegates)<br>
+[Misc Settings](#other-settings)
+[Blueprint Functions](#blueprint-fucntions)
 
 ### General Info About Component
-1. Actor, component attached to, moves along spline trajectory, from first spline point to last (ordered by input keys).<br>
-2. Actor rotation can be set at every spline point. Rotations are interpolated between points.<br>
-3. Transform motion is linear (by default). To set transform non-linear, use float curves.<br>
+1. Actor, [component attached to](#adding-component-to-actor), [moves along spline trajectory](#setting-up-spline-points-and-corresponding-actor-rotation), from first spline point to last (ordered by input keys).<br>
+2. There are 5 different [behaviours](#choosing-necessary-transform-mode) (modes) of transform.
+2. Actor [rotation](#setting-up-spline-points-and-corresponding-actor-rotation) can be set at every spline point. Rotations are interpolated between points.<br>
+3. Transform motion is linear (by default). To set transform non-linear, [use float curves](#setting-up-non-linear-transform).<br>
 4. Motion doesn't auto start (by default). Auto start can be set by settings.<br>
 5. During transform, component itself doesn't transform against World (but transforms against owning Actor). <br>
 6. Ignored components of owning Actor (that won't transform in World) can be set. <br>
@@ -61,7 +65,7 @@ To change Motion Duration select Transformable Component, go to Details Panel to
 > Do not change Duration property of Spline directly, especially at runtime. Set Motion Duration Property in editor or using blueprints.
 
 ### Setting up spline points and corresponding actor rotation
-To edit transform trajectory, go to Spline Points section and edit spline points. For every point you can setup Actor Local Rotation. It is rotation, that will be applied at actor when it reaches corresponding Spline Point. The rotation between spline points is linear interpolated.  
+To edit transform trajectory, go to Spline Points section and edit spline points. For every point you can setup Actor Local Rotation. It is rotation, that will be applied at actor when it reaches corresponding Spline Point. Actor rotation between spline points is linear interpolated.  
 <p align="left">
 <img height="500px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/Spline.gif">
 </p>
@@ -88,11 +92,11 @@ If Actor has components, that won't have to be transformed, use Ignored Componen
 
 ### Auto pauses
 Auto pauses can be set for some modes.
-Auto pause settings can be found in such way: select Transformable Component -> Go to "Timings" Section. <br>
+Auto pause settings can be found in such way: select Transformable Component -> Go to "Timings" Section. <br><br>
 One Shot and Parametric modes don't support auto pauses.<br>
 One Shot Reverse mode supports pause before reverse transform. You can edit property "Pause Before Reverse Duration" and set time of pause in seconds.<br>
 Loop Reset mode supports pause before next loop. You can edit property "Pause Before Next Loop Duration" and set time of pause in seconds.<br>
-Ping Pong mode supports both of those pauses. <br>
+Ping Pong mode supports both of those pauses. <br><br>
 Pauses will be triggered when Actor reaches the condition. As pause time exhausted, the transform continues.
 
 ### Action Points
@@ -117,3 +121,7 @@ There are a couple delegates for different modes:
 4. OnEndPause invoked when pause time is exausted (works also when pause time was set by BP function in runtime) - all modes except Parametric. <br>
 5. OnActionPointReached invoked when Actor reaches active Action Point from one or another side. Point must be active (for oneshot Action Points it will be called once) - all modes except Parametric. <br>
 6. OnHit invoked when root element of actor hits something during transform, and transform stops. Sweep setting must be true and "Stop On Hit Something" property must be true. 
+
+### Misc Settings
+
+### Blueprint Functions
