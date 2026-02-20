@@ -11,8 +11,8 @@ This page contains basic information about Transformable Kit UE Plugin (Transfor
 [Action Points](#action-points) <br>
 [Sweep and physics settings](#sweep-and-physics-settings) <br>
 [Delegates](#delegates)<br>
-[Misc Settings](#other-settings) <br>
-[Blueprint Functions](#blueprint-functions) <br>
+[Other Settings](#other-settings) <br>
+[Blueprint Properties And Functions](#blueprint-properties-and-functions) <br>
 
 ### General Info About Component
 1. Actor, [component attached to](#adding-component-to-actor), [moves along spline trajectory](#setting-up-spline-points-and-corresponding-actor-rotation), from first spline point to last (ordered by input keys).<br>
@@ -101,6 +101,7 @@ Pauses will be triggered when Actor reaches the condition. As pause time exhaust
 
 ### Action Points
 Action Points are array of points along spline, which broadcasts delegate as Actor reaches one from one or another side. You can add Action Point: select Transformable Component and go to "Behaviour" seсtion -> Action Points. Add new one and change property "Action Relative Time" from 0.0 (Spline start) to 1.0 (Spline end). Action point will be visualized red at spline. For each Action point you can set is it one shot or not. If point is oneshot, it will work only once.
+Action Point is struct, which contains fields: float ActionRelativeTime, bool IsOneshot, bool IsActive. IsActive turns false for one shot points after activation.
 <p align="left">
 <img height="600px" src="https://github.com/cyberlove777/UE_TransformableKit/blob/main/assets/images/general/ActionPointVis2.png">
 </p>
@@ -122,6 +123,30 @@ There are a couple delegates for different modes:
 5. OnActionPointReached invoked when Actor reaches active Action Point from one or another side. Point must be active (for oneshot Action Points it will be called once) - all modes except Parametric. <br>
 6. OnHit invoked when root element of actor hits something during transform, and transform stops. Sweep setting must be true and "Stop On Hit Something" property must be true. 
 
-### Misc Settings
+### Other Settings
+1. Auto Start option allows to start transform at Begin Play. To enable, go to "Activation" Section -> enable "Auto Start" checkbox.
+2. Draw Debug Editor enables spline trajectory, spline points and Action Points (only active) drawing in editor. To enable, go to "Behaviour" section, enable "Draw Debug Path Editor".
+3. Initial Relative Transform Time is property to set custom start position at spline. Let's assume 0.0 is start of spline, 1.0 - end of spline, then values between 0.0 and 1.0 represents some point at spline. Setting this property such a value changes Actor start point. For example, if Motion Duration is 10.0s, and Initial Relative Transform Time = 0.5, start point corresponds center of spline (by length). To use it, go to "Timings" section and set property value.
 
-### Blueprint Functions
+### Blueprint Properties And Functions
+1. Properties - available getters and setters
+
+| Property type | Property Name | Description | Can be changed at runtime? |
+| --- | --- | --- | :---: |
+`Enum` | `BehaviorType` | Transformable [mode](#choosing-necessary-transform-mode) | Yes[*] |
+`bool` | `Sweep` | [Enable](#sweep-and-physics-settings) blocking collision for root element | Yes |
+`Enum` | `TeleportType` | Physics [teleport type](#sweep-and-physics-settings) for transform | Yes |
+`bool` | `StopOnHitSomething` | [Stop and broadcast delegate](#sweep-and-physics-settings) on blocking collision | Yes |
+`FloatCurve` | `ParametricCurve` | [Float curve](#setting-up-non-linear-transform) for non-linear transforms | Yes[**] |
+`bool` | `DrawDebugPathEditor` | [Draw](#other-settings) spline trajectory, spline and action points | No[***] |
+`float` | `MotionDuration` | [Time](#setting-motion-duration) straight transform takes | Yes |
+`float` | `PauseBeforeReverseDuration` | [Pause](#auto-pauses) before reverse duration | Yes |
+`float` | `PauseBeforeNextLoopDuration` | [Pause](#auto-pauses) before next loop duration | Yes |
+`struct[]` | `ActionPoints` | Array of structs, contains info about [Action Points](#action-points) | Yes |
+`float` | `InitialRelativeTransformTime` | Relative time, [to change start](#other-settings) point at spline | No |
+`ComponentRef[]` | `IgnoredComponentsRefs` | Array of Actor components, [that won't participate in transform](#ignored-components) | No |
+`Rotator[]` | `ActorRotationPoints` | Array of Rotators, [corresponding actor rotation](#setting-up-spline-points-and-corresponding-actor-rotation) at spline points | Yes |
+
+[*]: Setting mode to Loop Reset with Action Point Relative Time = 0.0 won't work, use 1.0 instead.
+[**]: May produce jitter effect at change frame, depending on curve.
+[***]: Spline trajectory is drawn in Begin Play. Action Points are drawn at every frame.
