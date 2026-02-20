@@ -170,4 +170,4 @@ There are a couple delegates for different modes:
 `bool` | `IsStraightTransform` | - | returns true, if transform is straight, false otherwise |
 
 [ * ]: Transform Time shows absolute progress of transform against Motion Duration Time. Thus, relative value is 0.0 at beginning of the spline, and 1.0 at the end of the spline. Transform Time is always linear! <br>
-[ ** ]: Transform Progress is relative transform progress considering float curve, if set - may be non linear againts relative transform time. If float curve is not set, Transform Progress equals relative transform time. <br>
+[ ** ]: Transform Progress is relative transform progress considering float curve, if curve is set - Transform Progress may be non linear againts relative transform time. If float curve is not set, Transform Progress equals relative transform time. If float curve is set, X is relative Transform Time and Y is Transform Progress.<br>
