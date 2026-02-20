@@ -150,3 +150,24 @@ There are a couple delegates for different modes:
 [ * ]: Setting mode to Loop Reset with Action Point Relative Time = 0.0 won't work, use 1.0 instead. <br>
 [ ** ]: May produce jitter effect at change frame, depending on curve.<br>
 [ *** ]: Spline trajectory is drawn in Begin Play. Action Points are drawn at every frame.<br>
+
+2. Blueprint functions
+
+| Return value type | Function name | Parameters | Comment |
+| :---: | --- | --- | --- |
+`void` | `DrawDebugSpline` | `bool DrawSpline = true` <br> `bool DrawActionPoints = true` <br>  `bool PersistentLines = false` <br> `float LifeTime = 0.f` <br> `uint8 DepthPriority = 0` <br>  `float Thickness = 3.5f` | Debug function to draw spline and Action Points. Doesn't work at Shipping mode. |
+`void` | `StartTransform` | - | Starts transform |
+`void` | `StopTransform` | - | Stops transform |
+`void` | `ResetTransform` | - | Resets transform as it was at Begin Play |
+`void` | `ToggleDirectionTransform` | - | Changes the direction of transform (Straight -> Reverse, Reverse -> Straight) |
+`void` | `SetTransformDirection` | `bool bIsStraight` - new transform is straight (true) or reversed (false) | Sets the direction by boolean value |
+`void` | `SetTransformTime` | `double NewTime` - new value for Transform Time[*] <br> `bool IsRelative = false` - if this value is relative (i.e. ∈ [0;1], the absolute value will be calculated as Motion Duration * RelativeValue) | Sets new Transform Time [*] Value |
+`float` | `GetTransformTime` | `bool IsRelative = false` - if return value relative (true) or absolute (false) | returns current Transform Time[*] Value |
+`double` | `GetTransformProgress` | - | returns current Transform Progress[**] |
+`float` | `GetPauseTime` | - | returns remaining pause time, or 0.0 if there is no pause at the moment |
+`void` | `SetPauseTime` | `float NewPauseTime` - new pause time | Sets pause time, pauses transform immediately |
+`bool` | `IsEnabled` | - | If component is enabled |
+`bool` | `IsStraightTransform` | - | returns true, if transform is straight, false otherwise |
+
+[ * ]: Transform Time shows absolute progress of transform against Motion Duration Time. Thus, relative value is 0.0 at beginning of the spline, and 1.0 at the end of the spline. Transform Time is always linear! <br>
+[ ** ]: Transform Progress is relative transform progress considering float curve, if set - may be non linear againts relative transform time. If float curve is not set, Transform Progress equals relative transform time. <br>
