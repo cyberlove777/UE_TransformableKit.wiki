@@ -147,6 +147,6 @@ There are a couple delegates for different modes:
 `ComponentRef[]` | `IgnoredComponentsRefs` | Array of Actor components, [that won't participate in transform](#ignored-components) | No |
 `Rotator[]` | `ActorRotationPoints` | Array of Rotators, [corresponding actor rotation](#setting-up-spline-points-and-corresponding-actor-rotation) at spline points | Yes |
 
-[*]: Setting mode to Loop Reset with Action Point Relative Time = 0.0 won't work, use 1.0 instead.
-[**]: May produce jitter effect at change frame, depending on curve.
-[***]: Spline trajectory is drawn in Begin Play. Action Points are drawn at every frame.
+[ * ]: Setting mode to Loop Reset with Action Point Relative Time = 0.0 won't work, use 1.0 instead. <br>
+[ ** ]: May produce jitter effect at change frame, depending on curve.<br>
+[ *** ]: Spline trajectory is drawn in Begin Play. Action Points are drawn at every frame.<br>
