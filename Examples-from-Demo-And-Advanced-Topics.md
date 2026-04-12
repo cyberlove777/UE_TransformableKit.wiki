@@ -2,12 +2,17 @@ This page helps to recreate examples from demo project, step by step and covers 
 > [!NOTE]
 > This tutorial focuses on the transformable component, and doesn't show in details how to do basic things such as use triggers, add meshes, etc. 
 
-> [!NOTE]
+> [!IMPORTANT]
 > If nothing is specified for the property, the value must be default. For example, if it is pointed for Spline Point #1->Location->Z and there is no info abount Spline Point#0, the Point#0 remains default (same value as object created), and for Point #1 only Z Location is changed.
+
+> [!TIP]
+> This example demonstrates the simplest possible concepts to convey on how to use transformable kit plugin, and it's not perfomance or optimization orientated. You may want to reconsider some blueprint code solutions for better perfomance and shipping builds, or even use Unreal C++ directly. 
+
 # Table Of Content
 [Pickable object rotating and moving vertically](#pickable-object-rotating-and-moving-vertically) <br>
 [Rotating door, interacted by pushing](#rotating-door-interacted-by-pushing) <br>
 [Floor button](#floor-button) <br>
+[Vertical door, connected to floor button](#vertical-door-connected-to-floor-button) <br>
 ### Pickable object rotating and moving vertically
 **Purpose:** This example demonstrates how to create object that rotates along it's axis and moves up and down repeatedly. <br>
 **Topics:** ELoopReset, Seamless loop, Auto start. <br>
@@ -25,10 +30,11 @@ This page helps to recreate examples from demo project, step by step and covers 
 Behavior |Behavior Type | ELoopReset | Seamless loop will be created |
 Timings | Motion Duration | 4.0 | Sets the duration in seconds of half loop time for ELoopReset Mode |
 Activation | Auto Activate | True | Component will start at Begin Play |
+Selected Points | Point #1->Location->X | 0| Reset value|
 Selected Points | Point #1->Location->Z | 20 | Moving up |
 Selected Points | Point #1->Actor Local Rotation->Y  | 180 | Half of loop |
-Selected Points | Point #2[*]->Location->Z  | 180 | Return to the start |
-Selected Points | Point #2[*]->Actor Local Rotation->Y  | 360 | Seamless loop |
+Selected Points | Point #2[*]->Location->Z  | 180 | Return to the start|
+Selected Points | Point #2->Actor Local Rotation->Y  | 360 | Seamless loop |
 
 [*]Add new spline point (#2) by holding ALT, grabbing Z axis and moving mouse down.<br>
 <p align="left">
@@ -53,14 +59,14 @@ Add door mesh to Static Mesh Component. Set up (size and location) and name coll
 <img height="200px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/rotdoor-components.png">
 <img height="200px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/rotdoor-viewport.png">
 </p>
-3. Set up Transformable component (add one more spline point to component): <br>
+3. Set up Transformable component: <br>
 
 | Details Section | Property | Value | Comment |
 | --- | --- | --- | --- |
 Behavior |Behavior Type | EPingPong | Use ping pong to move one and another direction |
 Timings | Motion Duration | 0.8 | Full time to open the door by pushing, for heavier use higher values |
 Timings | Initial Relative Transform Time | 0.5 | We want the door to be closed. 0.0 - opened one direction, 1.0 - opened another direction, and 0.5 - closed |
-Selected Points | Point #1->Location->X | 0 | Door only rotates |
+Selected Points | Point #1->Location->X | 0| Reset value|
 Selected Points | Point #1->Rotation->Y | -180 | Fully opened for another direction |
 
 <p align="left">
@@ -99,7 +105,7 @@ When player pushes door, need to check, if transform direction is right, based o
 <img height="200px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/floorbutton-components.png">
 <img height="200px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/floorbutton-viewport.png">
 </p>
-3. Set up Transformable component (add one more point to spline): <br>
+3. Set up Transformable component: <br>
 
 | Details Section | Property | Value | Comment |
 | --- | --- | --- | --- |
@@ -108,6 +114,7 @@ Behavior |Ignored Component Refs | Add Element 0 -> ButtonBase | Add ButtonBase 
 Behavior |Action Points | Add Element 0<br>Action Relative Time = 0.0 <br>Is OneShot = False | Add ActionPoint to auto stop when button is on edge up pos |
 Behavior |Action Points | Add Element 1<br>Action Relative Time = 1.0 <br>Is OneShot = False | Add ActionPoint to auto stop when button is on edge down pos |
 Timings | Motion Duration | 2.0 | Full time to move up or down |
+Selected Points | Point #1->Location->X | 0| Reset value|
 Selected Points | Point #1->Location->Z | -20 | Move down on pressed |
 
 4. Blueprints<br>
@@ -135,3 +142,35 @@ Let's decrease number of objects on button and check if it's value is 0. If so, 
 <p align="left">
 <img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/floorbutton-on-end-overlap.png">
 </p>
+
+### Vertical door, connected to floor button
+**Purpose:** This example demonstrates how to create vertival door, which transform is based on another object's transform. <br>
+**Topics:** EParametric, Manual Transform Control, Auto start. <br>
+1. Create new blueprint class. <br>
+2. Add Transformable Component and one Static Mesh Components to the Root Node. It's also possible to set Static Mesh Component as the Root Component. <br>
+<p align="left">
+<img height="200px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/verticaldoor_components.png">
+<img height="200px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/floorbutton-viewport.png">
+</p>
+3. Set up Transformable component: <br>
+
+| Details Section | Property | Value | Comment |
+| --- | --- | --- | --- |
+Behavior |Behavior Type | EParametric | This transform follows floor button transform |
+Selected Points | Point #1->Location->X | 0| Reset value|
+Selected Points | Point #1->Location->Z | 360| Move up on button pressed |
+Activation | Auto Activate | True | Component will start following for reference at BeginPlay |
+
+4. Blueprints:<br>
+4.1 Add Object Reference Variable of class Actor and Name it OriginTransformableOwner. Make it visible (public) from level editor. This is the reference to the floor button, as we have to track it's transform.<br>
+4.2 Save Transformable Component of the Floor Button to reference: Get Component By Class Output -> Promote to Variable. Name it TransformableToFollow.
+<p align="left">
+<img height="200px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/verticaldoor_save_ref.png">
+</p>
+4.3 Add float Variable and name it MasterProgress. It will hold current Transform Progress of reference. <br>
+4.4 Update Tick. Don't forget to compare floats properly.
+<p align="left">
+<img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/verticaldoor_tick.png">
+<img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/common-floats-eq.png">
+</p>
+
