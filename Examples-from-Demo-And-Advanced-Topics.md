@@ -105,8 +105,8 @@ When player pushes door, need to check, if transform direction is right, based o
 | --- | --- | :---: | --- |
 Behavior |Behavior Type | EPingPong | Use ping pong to move up and down |
 Behavior |Ignored Component Refs | Add Element 0 -> ButtonBase | Add ButtonBase name to ignored components, as it don't have to move |
-Behavior |Action Points | Add Element 0; Action Relative Time = 0.0, Is OneShot = False | Add ActionPoint to auto stop when button is on edge up pos |
-Behavior |Action Points | Add Element 1; Action Relative Time = 1.0, Is OneShot = False | Add ActionPoint to auto stop when button is on edge down pos |
+Behavior |Action Points | Add Element 0; Action Relative Time = 0.0 <br>Is OneShot = False | Add ActionPoint to auto stop when button is on edge up pos |
+Behavior |Action Points | Add Element 1; Action Relative Time = 1.0 <br>Is OneShot = False | Add ActionPoint to auto stop when button is on edge down pos |
 Timings | Motion Duration | 2.0 | Full time to move up or down |
 Selected Points | Point #1->Location->Z | -20 | Move down on pressed |
 
