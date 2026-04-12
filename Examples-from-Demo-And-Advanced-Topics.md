@@ -171,6 +171,6 @@ Activation | Auto Activate | True | Component will start following for reference
 4.4 Update Tick. Don't forget to compare floats properly.
 <p align="left">
 <img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/verticaldoor_tick2.png">
-<img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/common-floats-eq.png">
+<img height="360px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/common-floats-eq.png">
 </p>
 
