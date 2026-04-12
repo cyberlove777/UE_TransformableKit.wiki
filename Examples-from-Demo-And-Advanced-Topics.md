@@ -21,7 +21,7 @@ This page helps to recreate examples from demo project, step by step and covers 
 4. Set up the Transformable component:<br>
 
 | Details Section | Property | Value | Comment |
-| --- | --- | :---: | --- |
+| --- | --- | --- | --- |
 Behavior |Behavior Type | ELoopReset | Seamless loop will be created |
 Timings | Motion Duration | 4.0 | Sets the duration in seconds of half loop time for ELoopReset Mode |
 Activation | Auto Activate | True | Component will start at Begin Play |
@@ -56,7 +56,7 @@ Add door mesh to Static Mesh Component. Set up (size and location) and name coll
 3. Set up Transformable component (add one more spline point to component): <br>
 
 | Details Section | Property | Value | Comment |
-| --- | --- | :---: | --- |
+| --- | --- | --- | --- |
 Behavior |Behavior Type | EPingPong | Use ping pong to move one and another direction |
 Timings | Motion Duration | 0.8 | Full time to open the door by pushing, for heavier use higher values |
 Timings | Initial Relative Transform Time | 0.5 | We want the door to be closed. 0.0 - opened one direction, 1.0 - opened another direction, and 0.5 - closed |
@@ -102,11 +102,11 @@ When player pushes door, need to check, if transform direction is right, based o
 3. Set up Transformable component (add one more point to spline): <br>
 
 | Details Section | Property | Value | Comment |
-| --- | --- | :---: | --- |
+| --- | --- | --- | --- |
 Behavior |Behavior Type | EPingPong | Use ping pong to move up and down |
 Behavior |Ignored Component Refs | Add Element 0 -> ButtonBase | Add ButtonBase name to ignored components, as it don't have to move |
-Behavior |Action Points | Add Element 0; Action Relative Time = 0.0 <br>Is OneShot = False | Add ActionPoint to auto stop when button is on edge up pos |
-Behavior |Action Points | Add Element 1; Action Relative Time = 1.0 <br>Is OneShot = False | Add ActionPoint to auto stop when button is on edge down pos |
+Behavior |Action Points | Add Element 0<br>Action Relative Time = 0.0 <br>Is OneShot = False | Add ActionPoint to auto stop when button is on edge up pos |
+Behavior |Action Points | Add Element 1<br>Action Relative Time = 1.0 <br>Is OneShot = False | Add ActionPoint to auto stop when button is on edge down pos |
 Timings | Motion Duration | 2.0 | Full time to move up or down |
 Selected Points | Point #1->Location->Z | -20 | Move down on pressed |
 
