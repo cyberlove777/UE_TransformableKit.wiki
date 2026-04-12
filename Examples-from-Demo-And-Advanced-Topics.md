@@ -170,7 +170,7 @@ Activation | Auto Activate | True | Component will start following for reference
 4.3 Add float Variable and name it MasterProgress. It will hold current Transform Progress of reference. <br>
 4.4 Update Tick. Don't forget to compare floats properly.
 <p align="left">
-<img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/verticaldoor_tick.png">
+<img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/verticaldoor_tick2.png">
 <img height="300px" src="https://raw.githubusercontent.com/cyberlove777/UE_TransformableKit/refs/heads/main/assets/images/examples/common-floats-eq.png">
 </p>
 
